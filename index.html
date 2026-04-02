@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>DLD Assessment Roadmap | فريق المحاسنة | Clinical Protocol</title>
+  <!-- Font Awesome 6 (free) - ensuring icons load correctly on all devices -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Inter + Cairo (Arabic support) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Light theme (default elegant) */
+    :root {
+      --bg-body: #F5F2EF;
+      --card-bg: #FFFFFF;
+      --card-border: #EDE5DC;
+      --header-bg: #FEFBF8;
+      --text-primary: #2C2A29;
+      --text-secondary: #6F5B4C;
+      --accent-soft: #EBDDCB;
+      --accent-icon: #A48162;
+      --detail-bg: #FAF7F3;
+      --border-light: #EADDCB;
+      --btn-bg: white;
+      --btn-border: #DCD0C4;
+      --shadow-sm: 0 12px 28px -8px rgba(0,0,0,0.05);
+      --dropdown-bg: #FFFFFF;
+    }
+
+    body.dark {
+      --bg-body: #1E1A17;
+      --card-bg: #2A2521;
+      --card-border: #3F362F;
+      --header-bg: #2E2823;
+      --text-primary: #EFE6DE;
+      --text-secondary: #CBBBAE;
+      --accent-soft: #5E4A38;
+      --accent-icon: #CFB595;
+      --detail-bg: #342D27;
+      --border-light: #4F4239;
+      --btn-bg: #3B322C;
+      --btn-border: #5E5146;
+      --shadow-sm: 0 12px 28px -8px rgba(0,0,0,0.3);
+      --dropdown-bg: #2A2521;
+    }
+
+    body {
+      background: var(--bg-body);
+      font-family: 'Inter', 'Cairo', sans-serif;
+      color: var(--text-primary);
+      line-height: 1.45;
+      scroll-behavior: smooth;
+      transition: background 0.25s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    /* header area + settings gear */
+    .header {
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .settings-wrapper {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 150;
+    }
+    .settings-btn {
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      border-radius: 60px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--accent-icon);
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;    /* improves touch response */
+      user-select: none;
+    }
+    .settings-btn:active {
+      transform: scale(0.96);
+    }
+    /* dropdown menu - touch friendly */
+    .settings-dropdown {
+      position: absolute;
+      top: 56px;
+      right: 0;
+      background: var(--dropdown-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 1.5rem;
+      width: 280px;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.2);
+      z-index: 200;
+      display: none;
+      overflow: hidden;
+      transition: 0.1s;
+    }
+    .settings-dropdown.show {
+      display: block;
+    }
+    .dropdown-item {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid var(--border-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      transition: background 0.15s;
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      font-size: 1rem;
+    }
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+    .dropdown-item:hover, .dropdown-item:active {
+      background: var(--detail-bg);
+    }
+    .theme-switch-item {
+      justify-content: space-between;
+    }
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+    }
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.3s;
+      border-radius: 34px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 4px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #B18F6E;
+    }
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+    /* modal for team */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .team-modal {
+      background: var(--card-bg);
+      border-radius: 2rem;
+      max-width: 460px;
+      width: 90%;
+      padding: 1.8rem;
+      text-align: center;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 25px 40px rgba(0,0,0,0.2);
+    }
+    .team-modal img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 1.2rem;
+      margin: 1rem 0;
+      border: 2px solid var(--accent-icon);
+    }
+    .team-names {
+      font-size: 1rem;
+      margin: 1rem 0;
+      line-height: 1.6;
+    }
+    .close-modal {
+      background: var(--accent-soft);
+      border: none;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-primary);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+    .subhead {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 1.8rem;
+    }
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .btn {
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      padding: 0.65rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      touch-action: manipulation;
+    }
+    .btn i {
+      color: var(--accent-icon);
+      font-size: 1rem;
+      width: 1.2rem;
+      text-align: center;
+    }
+    .btn:hover, .btn:active {
+      background: var(--accent-soft);
+      border-color: var(--accent-icon);
+    }
+    .steps-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .step-card {
+      background: var(--card-bg);
+      border-radius: 2rem;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      padding: 1.5rem 2rem;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+    .step-number {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+    .step-icon {
+      font-size: 2rem;
+      color: var(--accent-icon);
+      width: 48px;
+      text-align: center;
+    }
+    .step-title h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .step-title p {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+    }
+    .step-content {
+      padding: 1.8rem 2rem 2rem;
+    }
+    .detail-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .detail-item {
+      background: var(--detail-bg);
+      border-radius: 1.2rem;
+      padding: 1rem 1.2rem;
+      border-left: 3px solid var(--accent-icon);
+      font-size: 0.95rem;
+    }
+    .flex-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .tool-card {
+      background: var(--detail-bg);
+      border-radius: 1.2rem;
+      padding: 0.8rem 1rem;
+      flex: 1;
+      min-width: 150px;
+      border: 1px solid var(--border-light);
+    }
+    .image-icon-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .img-placeholder {
+      background: var(--detail-bg);
+      border-radius: 1.2rem;
+      padding: 0.6rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-light);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .supervisor {
+      font-weight: 500;
+      background: var(--detail-bg);
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .step-header { padding: 1rem 1.2rem; }
+      .step-content { padding: 1.2rem; }
+      h1 { font-size: 1.9rem; }
+      .settings-dropdown { width: 260px; right: 0; }
+      .settings-btn { width: 48px; height: 48px; }
+    }
+    @media print {
+      body, body.dark { background: white; --card-bg: white; --text-primary: black; }
+      .settings-wrapper, .toolbar .btn, .modal-overlay, .settings-dropdown { display: none; }
+      .step-card { break-inside: avoid; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="settings-wrapper">
+    <div class="settings-btn" id="settingsBtn" aria-label="Settings">
+      <i class="fas fa-sliders-h"></i>
+    </div>
+    <div class="settings-dropdown" id="settingsDropdown">
+      <div class="dropdown-item" id="teamInfoBtn">
+        <i class="fas fa-users"></i> <span data-en="Team Members" data-ar="الفريق">Team Members</span>
+      </div>
+      <div class="dropdown-item theme-switch-item">
+        <span><i class="fas fa-moon"></i> <span data-en="Night / Day Mode" data-ar="الوضع الليلي / النهاري">Night / Day Mode</span></span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="themeToggleCheckbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="header">
+    <div class="badge">Clinical Assessment Protocol 2026</div>
+    <h1 id="mainTitle">Developmental Language Disorder<br>Assessment Roadmap</h1>
+    <div class="subhead" id="subheadText">Structured clinical pathway from case history to diagnostic insight — evidence-based protocol</div>
+    <div class="toolbar">
+      <button id="langToggleBtn" class="btn"><i class="fas fa-globe"></i> <span id="langToggleText">العربية</span></button>
+      <button id="downloadPlanBtn" class="btn"><i class="fas fa-download"></i> <span id="downloadText">Download Plan (PDF)</span></button>
+    </div>
+  </div>
+
+  <div class="steps-grid" id="stepsContainer"></div>
+
+  <footer>
+    <div class="supervisor"><i class="fas fa-chalkboard-user"></i> <span data-en="Supervised by Dr. Hanadi" data-ar="الدكتورة المشرفة: دكتورة هنادي">Supervised by Dr. Hanadi</span></div>
+    <div><i class="fas fa-arrow-down-to-line"></i> <span data-en="Clinical resources & DLD framework" data-ar="المراجع السريرية وإطار اضطراب اللغة">Clinical resources & DLD framework</span></div>
+  </footer>
+</div>
+
+<!-- Modal for Team -->
+<div class="modal-overlay" id="teamModal">
+  <div class="team-modal">
+    <i class="fas fa-star-of-life" style="font-size: 1.8rem; color: var(--accent-icon);"></i>
+    <h3 style="margin: 0.5rem 0;" data-en="Assessment Team" data-ar="فريق التقييم">Assessment Team</h3>
+    <img src="https://i.ibb.co/xt1xhvb2/IMG-20260402-WA0011.jpg" alt="team photo" style="width:100%; border-radius: 1rem;">
+    <div class="team-names">
+      <p><i class="fas fa-user-graduate"></i> Masa Saleh Al-Mahasneh</p>
+      <p><i class="fas fa-user-graduate"></i> Saba Mohammad Ahmad Salamah</p>
+      <p><i class="fas fa-user-graduate"></i> Shaimaa Ahmad Shkokani</p>
+      <p><i class="fas fa-user-graduate"></i> Ayat Ibrahim Muslim</p>
+    </div>
+    <button class="close-modal" id="closeModalBtn"><i class="fas fa-times"></i> Close</button>
+  </div>
+</div>
+
+<script>
+  // -------------------- MULTILINGUAL DATA (EN/AR) --------------------
+  const langData = {
+    en: {
+      mainTitle: "Developmental Language Disorder<br>Assessment Roadmap",
+      subhead: "Structured clinical pathway from case history to diagnostic insight — evidence-based protocol",
+      downloadText: "Download Plan (PDF)",
+      langToggleText: "العربية",
+      steps: [
+        { title: "Pre-assessment: Case History", desc: "Extract medical, developmental & educational background", content: [
+          "General Information & family composition", "Prenatal, birth & medical history (infections, surgeries, medications)",
+          "Developmental milestones: crawling, first words, combining words", "Educational history & IEP goals",
+          "Review records from physicians, audiologists, psychologists"
+        ], tools: ["Child Case History Form (structured)", "Caregiver questionnaire", "Review of previous reports"] },
+        { title: "Caregiver Interview", desc: "Functional communication & environmental factors", content: [
+          "Child's dominant language & home language ecology", "Estimate of words understood vs. produced", "Following 2-part commands",
+          "When problem first noticed & by whom", "Social interaction style: shy, aggressive, cooperative"
+        ], tools: ["Interview prompts: 'How does your child express needs?'", "Understanding scale: simple to 3-part commands", "Family perception of intelligibility"] },
+        { title: "Parent-Child Interaction Observation", desc: "Analyze dyadic communication & language facilitation", content: [
+          "Child behaviors: eye contact, gestures, imitation, play complexity", "Caregiver patterns: expansions, recasts, use of pauses, joint attention",
+          "Does caregiver use child-directed speech modifications?", "Transcribe spontaneous vocalizations & MLU estimate",
+          "Identify conducive vs. non-conducive behaviors for language growth"
+        ], tools: ["Worksheet for analyzing child-caregiver interactions (FORM 8-1)", "Observation of symbolic play", "Turn-taking analysis"] },
+        { title: "Physiological Readiness", desc: "Rule out sensory impairment – mandatory prerequisite", content: [
+          "Otoscopic inspection of ear canal & tympanic membrane", "Pure-tone audiometry: hearing thresholds",
+          "Immittance testing: middle ear function & mobility", "Hearing screening before diagnosing DLD"
+        ], tools: ["Audiometer", "Tympanometer", "Otoscope"] },
+        { title: "Oral Mechanism Exam", desc: "Structure & function for speech production", content: [
+          "Labial, lingual, palatal, and pharyngeal examination", "Diadochokinetic rates (alternating motion rates)",
+          "Assessment of respiration, resonance, and velopharyngeal function", "Identify any structural anomalies (cleft, malocclusion)"
+        ], tools: ["Oral peripheral exam checklist", "Penlight, tongue depressor", "Stimulability tasks"] },
+        { title: "Direct Assessment: Formal & Informal", desc: "Standardized tests + play-based dynamic tools", content: [
+          "Preschool Language Scales (PLS-5): receptive & expressive subtests", "Informal: Wooden blocks → prepositions, counting, serial tasks",
+          "Farm animals → naming, plurals, multi-step commands", "Vehicles role-play → action verbs, problem solving scenarios"
+        ], tools: ["PLS-5 Kit", "Play-based toolkit (blocks, animals, vehicles)", "Criterion-referenced observation"] },
+        { title: "Language Sampling", desc: "Naturalistic verbal interaction analysis", content: [
+          "Collect 150–200 utterances across contexts", "Activities: story retell, conversation, free play, language games",
+          "Transcribe & analyze MLU, syntactic variety, grammatical morphemes", "Assess narrative coherence & pragmatic functions"
+        ], tools: ["Audio recorder", "Transcription template", "Systematic Analysis of Language Transcripts (SALT)"] },
+        { title: "Adapting to Linguistic Ability", desc: "Stepwise framework based on child's level", content: [
+          "Step 1 – Minimally verbal: naming, imitation, single-word MLU", "Step 2 – Multiword: semantic relations, early syntax, grammatical markers",
+          "Step 3 – Conversational: narrative, complex commands, humor understanding", "Flexible assessment across levels"
+        ], tools: ["Dynamic assessment scaffolds", "MLU calculator", "Stimulability probes"] }
+      ]
+    },
+    ar: {
+      mainTitle: "تقييم اضطراب اللغة التطوري<br>خريطة الطريق السريرية",
+      subhead: "مسار سريري منظم بدءاً من تاريخ الحالة وصولاً إلى التشخيص — بروتوكول قائم على الأدلة",
+      downloadText: "تحميل الخطة (PDF)",
+      langToggleText: "English",
+      steps: [
+        { title: "التقييم الأولي: تاريخ الحالة", desc: "استخراج الخلفية الطبية والنمائية والتعليمية", content: [
+          "المعلومات العامة وتكوين الأسرة", "تاريخ ما قبل الولادة والولادة والطبّي (الالتهابات، العمليات، الأدوية)",
+          "المعالم النمائية: الزحف، الكلمات الأولى، دمج الكلمات", "التاريخ التعليمي وأهداف خطة التعليم الفردي (IEP)",
+          "مراجعة سجلات الأطباء وأخصائي السمع وعلم النفس"
+        ], tools: ["نموذج تاريخ حالة الطفل", "استبيان مقدم الرعاية", "مراجعة التقارير السابقة"] },
+        { title: "مقابلة مقدم الرعاية", desc: "التواصل الوظيفي والعوامل البيئية", content: [
+          "اللغة السائدة للطفل واللغة المستخدمة في المنزل", "تقدير عدد الكلمات المفهومة مقابل المنتجة", "تنفيذ الأوامر المكونة من خطوتين",
+          "متى لوحظت المشكلة لأول مرة ومن؟", "نمط التفاعل الاجتماعي: خجول، عدائي، متعاون"
+        ], tools: ["أسئلة المقابلة: كيف يعبّر الطفل عن احتياجاته؟", "مقياس الفهم (أوامر بسيطة إلى 3 خطوات)", "تصور الأسرة لوضوح الكلام"] },
+        { title: "ملاحظة تفاعل الوالدين والطفل", desc: "تحليل التواصل الثنائي ودعم اللغة", content: [
+          "سلوك الطفل: التواصل البصري، الإيماءات، التقليد، تعقيد اللعب", "أنماط مقدم الرعاية: التوسيع، إعادة الصياغة، فترات التوقف، الانتباه المشترك",
+          "هل يستخدم مقدم الرعاية تعديلات الكلام الموجه للطفل؟", "تدوين الأصوات التلقائية وتقدير متوسط طول الجملة (MLU)",
+          "تحديد السلوكيات المساعدة وغير المساعدة لنمو اللغة"
+        ], tools: ["ورقة تحليل تفاعل الطفل ومقدم الرعاية (نموذج 8-1)", "ملاحظة اللعب الرمزي", "تحليل تبادل الأدوار"] },
+        { title: "الجاهزية الفسيولوجية", desc: "استبعاد الضعف الحسي – شرط إلزامي مسبق", content: [
+          "فحص أذني (تنظير الأذن) للقناة السمعية وطبلة الأذن", "قياس السمع بالنغمات النقية: عتبات السمع",
+          "اختبار الممانعة: وظيفة الأذن الوسطى وحركتها", "فحص السمع قبل تشخيص اضطراب اللغة التطوري"
+        ], tools: ["جهاز قياس السمع", "مقياس الطبل", "منظار الأذن"] },
+        { title: "فحص أعضاء النطق", desc: "البنية والوظيفة لإنتاج الكلام", content: [
+          "فحص الشفاه، اللسان، الحنك، البلعوم", "معدلات الحركة التناوبية (diadochokinetic)",
+          "تقييم التنفس، الرنين، وظيفة المصراع البلعومي", "تحديد أي تشوهات تركيبية (شفة حنكية، سوء إطباق)"
+        ], tools: ["قائمة فحص الفم المحيطي", "قلم ضوئي، خافض لسان", "مهام الاستثارة"] },
+        { title: "التقييم المباشر: رسمي وغير رسمي", desc: "اختبارات موحدة + أدوات ديناميكية قائمة على اللعب", content: [
+          "مقاييس اللغة لمرحلة ما قبل المدرسة (PLS-5): الفهم والتعبير", "غير رسمي: المكعبات الخشبية → حروف الجر، العد، المهام المتسلسلة",
+          "حيوانات المزرعة → التسمية، الجمع، الأوامر متعددة الخطوات", "السيارات ولعب الأدوار → أفعال الحركة، حل المشكلات"
+        ], tools: ["حقيبة PLS-5", "أدوات اللعب (مكعبات، حيوانات، سيارات)", "ملاحظة معيارية مرجعية"] },
+        { title: "أخذ عينات اللغة", desc: "تحليل التفاعل اللفظي الطبيعي", content: [
+          "جمع 150-200 جملة عبر سياقات مختلفة", "أنشطة: إعادة رواية القصة، محادثة، لعب حر، ألعاب لغوية",
+          "تفريغ وتحليل MLU، التنوع النحوي، الصيغ النحوية", "تقييم التماسك السردي والوظائف التداولية"
+        ], tools: ["مسجل صوت", "قالب تفريغ", "تحليل منهجي لنصوص اللغة (SALT)"] },
+        { title: "التكيف مع القدرة اللغوية", desc: "إطار تدريجي حسب مستوى الطفل", content: [
+          "الخطوة 1 – الحد الأدنى للكلام: تسمية، تقليد، MLU للكلمات المفردة", "الخطوة 2 – كلمات متعددة: العلاقات الدلالية، النحو المبكر، المؤشرات النحوية",
+          "الخطوة 3 – محادثة: السرد، الأوامر المعقدة، فهم الفكاهة", "تقييم مرن عبر المستويات"
+        ], tools: ["سقالات التقييم الديناميكي", "حاسبة MLU", "مسبارات الاستثارة"] }
+      ]
+    }
+  };
+
+  let currentLang = 'en';
+  let darkModeEnabled = false;
+
+  // DOM elements
+  const stepsContainer = document.getElementById('stepsContainer');
+  const mainTitleEl = document.getElementById('mainTitle');
+  const subheadTextEl = document.getElementById('subheadText');
+  const downloadTextSpan = document.getElementById('downloadText');
+  const langToggleBtn = document.getElementById('langToggleBtn');
+  const langToggleTextSpan = document.getElementById('langToggleText');
+  const themeCheckbox = document.getElementById('themeToggleCheckbox');
+  const settingsBtn = document.getElementById('settingsBtn');
+  const settingsDropdown = document.getElementById('settingsDropdown');
+  const teamModal = document.getElementById('teamModal');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const teamInfoBtn = document.getElementById('teamInfoBtn');
+
+  // Render steps
+  function renderSteps(lang) {
+    const data = langData[lang];
+    stepsContainer.innerHTML = '';
+    data.steps.forEach((step, idx) => {
+      const iconArray = ['fas fa-file-alt', 'fas fa-comments', 'fas fa-users', 'fas fa-ear-listen', 'fas fa-teeth-open', 'fas fa-clipboard-list', 'fas fa-microphone-alt', 'fas fa-chart-line'];
+      const iconClass = iconArray[idx % iconArray.length];
+      const card = document.createElement('div');
+      card.className = 'step-card';
+      card.innerHTML = `
+        <div class="step-header">
+          <div class="step-number">${(idx+1).toString().padStart(2,'0')}</div>
+          <div class="step-icon"><i class="${iconClass}"></i></div>
+          <div class="step-title">
+            <h2>${step.title}</h2>
+            <p>${step.desc}</p>
+          </div>
+        </div>
+        <div class="step-content">
+          <div class="detail-list">
+            ${step.content.map(item => `<div class="detail-item"><i class="fas fa-circle-check"></i> ${item}</div>`).join('')}
+          </div>
+          <div class="flex-tools">
+            ${step.tools.map(tool => `<div class="tool-card"><i class="fas fa-toolbox"></i> ${tool}</div>`).join('')}
+          </div>
+          ${(idx === 5) ? `<div class="image-icon-row"><div class="img-placeholder"><i class="fas fa-cubes"></i> Wooden blocks / prepositions</div><div class="img-placeholder"><i class="fas fa-piggy-bank"></i> Farm animals / plurals</div><div class="img-placeholder"><i class="fas fa-car"></i> Vehicles / roleplay</div></div>` : ''}
+          ${(idx === 3) ? `<div class="image-icon-row"><div class="img-placeholder"><i class="fas fa-ear-deaf"></i> Pure-tone audiometry</div><div class="img-placeholder"><i class="fas fa-microscope"></i> Otoscopic check</div><div class="img-placeholder"><i class="fas fa-waveform"></i> Immittance testing</div></div>` : ''}
+        </div>
+      `;
+      stepsContainer.appendChild(card);
+    });
+    document.querySelectorAll('[data-en]').forEach(el => {
+      const key = currentLang === 'en' ? 'en' : 'ar';
+      if (key === 'en') el.innerText = el.getAttribute('data-en');
+      else el.innerText = el.getAttribute('data-ar');
+    });
+  }
+
+  function updateUILanguage(lang) {
+    const data = langData[lang];
+    mainTitleEl.innerHTML = data.mainTitle;
+    subheadTextEl.innerHTML = data.subhead;
+    downloadTextSpan.innerText = data.downloadText;
+    langToggleTextSpan.innerText = data.langToggleText;
+    renderSteps(lang);
+    document.querySelectorAll('[data-en]').forEach(el => {
+      if (lang === 'en') el.innerText = el.getAttribute('data-en');
+      else el.innerText = el.getAttribute('data-ar');
+    });
+    const supervisorSpan = document.querySelector('.supervisor span');
+    if (supervisorSpan) {
+      if (lang === 'en') supervisorSpan.innerText = "Supervised by Dr. Hanadi";
+      else supervisorSpan.innerText = "الدكتورة المشرفة: دكتورة هنادي";
+    }
+  }
+
+  // Theme handling
+  function setTheme(isDark) {
+    if (isDark) {
+      document.body.classList.add('dark');
+    } else {
+      document.body.classList.remove('dark');
+    }
+    if (themeCheckbox) themeCheckbox.checked = isDark;
+    localStorage.setItem('dldTheme', isDark ? 'dark' : 'light');
+  }
+
+  function toggleTheme() {
+    darkModeEnabled = !darkModeEnabled;
+    setTheme(darkModeEnabled);
+  }
+
+  // Load saved theme
+  const savedTheme = localStorage.getItem('dldTheme');
+  if (savedTheme === 'dark') {
+    darkModeEnabled = true;
+    setTheme(true);
+  } else {
+    setTheme(false);
+  }
+
+  // Language toggle
+  function toggleLanguage() {
+    currentLang = currentLang === 'en' ? 'ar' : 'en';
+    updateUILanguage(currentLang);
+  }
+
+  // ----- IMPROVED TOUCH / CLICK for settings dropdown (works perfectly on phones) -----
+  function closeDropdown() {
+    settingsDropdown.classList.remove('show');
+  }
+  function toggleDropdown(e) {
+    e.stopPropagation();
+    settingsDropdown.classList.toggle('show');
+  }
+  // Use only click event: it works for both mouse and touch on modern devices.
+  // No need for extra touchstart to avoid double-firing.
+  settingsBtn.addEventListener('click', toggleDropdown);
+  
+  // Close dropdown when clicking outside (works on phone too)
+  document.addEventListener('click', function(e) {
+    if (!settingsBtn.contains(e.target) && !settingsDropdown.contains(e.target)) {
+      closeDropdown();
+    }
+  });
+  // prevent dropdown from closing when clicking inside it
+  settingsDropdown.addEventListener('click', (e) => e.stopPropagation());
+
+  // Team modal with touch optimized
+  teamInfoBtn.addEventListener('click', () => {
+    teamModal.classList.add('active');
+    closeDropdown();
+  });
+  closeModalBtn.addEventListener('click', () => {
+    teamModal.classList.remove('active');
+  });
+  teamModal.addEventListener('click', (e) => {
+    if (e.target === teamModal) teamModal.classList.remove('active');
+  });
+
+  // Theme checkbox
+  themeCheckbox.addEventListener('change', (e) => {
+    darkModeEnabled = e.target.checked;
+    setTheme(darkModeEnabled);
+  });
+
+  // Language and download buttons
+  langToggleBtn.addEventListener('click', toggleLanguage);
+  document.getElementById('downloadPlanBtn').addEventListener('click', () => window.print());
+
+  // initial render
+  updateUILanguage('en');
+</script>
+</body>
+</html>
